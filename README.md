@@ -1,4 +1,6 @@
 # pi_azoi
+Aplikacija kreće na home.html
+
 
 # Definition of Done
 Zadatak se smatra završenim kada su ispunjeni sljedeći kriteriji:
@@ -10,5 +12,3 @@ Zadatak se smatra završenim kada su ispunjeni sljedeći kriteriji:
 5. README ažuriran po potrebi
 6. Aplikacija radi na računalima svih članova tima nakon git clone
 7. Nema kritičnih bugova
-
-Aplikacija kreće na home.html
