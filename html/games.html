@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Games</title>
+  <link rel="stylesheet" href="../css/css.css">
+  <script src="../js/games.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="logo">Logo here</div>
+      <div class="profile">▣ &nbsp; Profile name here</div>
+    </header>
+
+    <main class="page-content">
+      <a class="back-button" href="gameIndex.html" aria-label="Back to home" title="Back">×</a>
+      <div class="toolbar">
+        <input class="search-input" id="game-search" type="search" placeholder="Search games" autocomplete="off">
+      </div>
+      <section class="scroll-area" id="games-scroll" aria-label="Games">
+        <div class="game-grid" id="games-grid"></div>
+        <p class="loading-message" id="loading-message" hidden>Loading more games…</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Copyright Company Name</span>
+      <div class="footer-links"><span>Terms and Conditions</span><span>Privacy</span></div>
+    </footer>
+  </div>
+</body>
+</html>
