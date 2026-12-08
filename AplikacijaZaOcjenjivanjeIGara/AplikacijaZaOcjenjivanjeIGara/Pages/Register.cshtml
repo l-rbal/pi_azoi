@@ -1,0 +1,28 @@
+﻿@page
+@model AplikacijaZaOcjenjivanjeIGara.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Registracija";
+}
+
+<div class="register-container">
+    <h1>Gamerate</h1>
+    <h2>Registracija</h2>
+
+    <form>
+        <label>Ime i prezime</label>
+        <input type="text" placeholder="Unesite ime i prezime">
+
+        <label>Fakultetski e-mail</label>
+        <input type="email" placeholder="Unesite e-mail">
+
+        <label>Lozinka</label>
+        <input type="password" placeholder="Unesite lozinku">
+
+        <label>Ponovite lozinku</label>
+        <input type="password" placeholder="Ponovite lozinku">
+
+        <button type="button">Registriraj se</button>
+    </form>
+
+    <p>Već imate račun? <a href="#">Prijavite se</a></p>
+</div>
