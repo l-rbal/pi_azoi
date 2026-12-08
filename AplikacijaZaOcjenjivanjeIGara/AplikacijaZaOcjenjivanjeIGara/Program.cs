@@ -1,11 +1,33 @@
+using AplikacijaZaOcjenjivanjeIGara.Repositories;
+using AplikacijaZaOcjenjivanjeIGara.Repositories.Interfaces;
+using AplikacijaZaOcjenjivanjeIGara.Services;
+using AplikacijaZaOcjenjivanjeIGara.Services.Interfaces;
+using AplikacijaZaOcjenjivanjeIGara.Services.RegistrationRules;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Add services to the container
 builder.Services.AddRazorPages();
+
+// Data (Singleton so the temp list survives between requests)
+builder.Services.AddSingleton<IUserRepository, TempUserRepository>();
+
+// Helpers
+builder.Services.AddSingleton<IPasswordService, PasswordService>();
+
+// Registration rules
+builder.Services.AddScoped<IRegistrationRule, CollegeEmailRule>();
+builder.Services.AddScoped<IRegistrationRule, PasswordMatchRule>();
+builder.Services.AddScoped<IRegistrationRule, PasswordStrengthRule>();
+builder.Services.AddScoped<IRegistrationRule, UniqueEmailRule>();
+
+// Services
+builder.Services.AddScoped<IRegistrationService, RegistrationService>();
+builder.Services.AddScoped<ILoginService, LoginService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configure the HTTP request pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");

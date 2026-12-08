@@ -8,20 +8,26 @@
     <h1>Gamerate</h1>
     <h2>Registracija</h2>
 
-    <form>
-        <label>Ime i prezime</label>
-        <input type="text" placeholder="Unesite ime i prezime">
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="error-list"></div>
 
-        <label>Fakultetski e-mail</label>
-        <input type="email" placeholder="Unesite e-mail">
+        <label asp-for="FullName">Ime i prezime</label>
+        <input asp-for="FullName" placeholder="Unesite ime i prezime">
+        <span asp-validation-for="FullName"></span>
 
-        <label>Lozinka</label>
-        <input type="password" placeholder="Unesite lozinku">
+        <label asp-for="Email">Fakultetski e-mail</label>
+        <input asp-for="Email" placeholder="Unesite e-mail">
+        <span asp-validation-for="Email"></span>
 
-        <label>Ponovite lozinku</label>
-        <input type="password" placeholder="Ponovite lozinku">
+        <label asp-for="Password">Lozinka</label>
+        <input asp-for="Password" placeholder="Unesite lozinku">
+        <span asp-validation-for="Password"></span>
 
-        <button type="button">Registriraj se</button>
+        <label asp-for="ConfirmPassword">Ponovite lozinku</label>
+        <input asp-for="ConfirmPassword" placeholder="Ponovite lozinku">
+        <span asp-validation-for="ConfirmPassword"></span>
+
+        <button type="submit">Registriraj se</button>
     </form>
 
     <p>Već imate račun? <a href="#">Prijavite se</a></p>
