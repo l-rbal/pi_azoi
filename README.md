@@ -19,7 +19,6 @@ AplikacijaZaOcjenjivanjeIGara/
 ├── Pages/                 # Razor stranice (.cshtml + .cshtml.cs)
 │   ├── Shared/_Layout.cshtml   # zajednički izgled svih stranica
 │   ├── Index.cshtml            # početna stranica
-│   └── Register.cshtml         # registracija
 ├── Models/                # podatkovne klase (User, Game, Review)
 ├── Services/              # poslovna logika
 │   └── Interfaces/
