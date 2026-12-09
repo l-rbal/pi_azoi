@@ -308,3 +308,28 @@ body:has(.app) {
   .game-tile, .add-tile { min-height: 54px; }
   .home-button { width: 155px; min-height: 55px; font-size: 18px; }
 }
+
+/* Recenzija: poruke o uspjehu i greškama */
+.success-message {
+    margin: 10px 0 0;
+    padding: 10px;
+    border-radius: 4px;
+    background-color: #e3f4e3;
+    color: #2d6a2d;
+}
+
+.field-validation-error,
+.error-list {
+    color: #b00020;
+    font-size: 0.85rem;
+}
+
+.error-list ul {
+    margin: 10px 0 0;
+    padding-left: 18px;
+}
+
+input.input-validation-error,
+textarea.input-validation-error {
+    border-color: #b00020;
+}

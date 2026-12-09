@@ -11,6 +11,7 @@ builder.Services.AddRazorPages();
 
 // Data (Singleton so the temp list survives between requests)
 builder.Services.AddSingleton<IUserRepository, TempUserRepository>();
+builder.Services.AddSingleton<IReviewRepository, TempReviewRepository>();
 
 // Helpers
 builder.Services.AddSingleton<IPasswordService, PasswordService>();

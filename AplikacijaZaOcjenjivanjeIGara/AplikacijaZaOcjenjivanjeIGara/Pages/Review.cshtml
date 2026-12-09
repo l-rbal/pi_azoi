@@ -1,0 +1,55 @@
+@page
+@model AplikacijaZaOcjenjivanjeIGara.Pages.ReviewModel
+@{
+    ViewData["Title"] = "Recenzija igre";
+}
+
+<div class="review-container">
+    <h1>Gamerate</h1>
+    <h2>Recenzija igre</h2>
+
+    @if (Model.SuccessMessage is not null)
+    {
+        <p class="success-message">@Model.SuccessMessage</p>
+    }
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="error-list"></div>
+
+        <label asp-for="GameName">Naziv igre</label>
+        <input asp-for="GameName" placeholder="Unesite naziv igre">
+        <span asp-validation-for="GameName"></span>
+
+        <label asp-for="Graphics">Grafika (1 - 10)</label>
+        <input asp-for="Graphics" type="number" min="1" max="10" placeholder="Ocjena 1-10">
+        <span asp-validation-for="Graphics"></span>
+
+        <label asp-for="Gameplay">Igrivost (1 - 10)</label>
+        <input asp-for="Gameplay" type="number" min="1" max="10" placeholder="Ocjena 1-10">
+        <span asp-validation-for="Gameplay"></span>
+
+        <label asp-for="Sound">Zvuk (1 - 10)</label>
+        <input asp-for="Sound" type="number" min="1" max="10" placeholder="Ocjena 1-10">
+        <span asp-validation-for="Sound"></span>
+
+        <label asp-for="Story">Priča (1 - 10)</label>
+        <input asp-for="Story" type="number" min="1" max="10" placeholder="Ocjena 1-10">
+        <span asp-validation-for="Story"></span>
+
+        <label asp-for="PcSpecs">Specifikacije računala</label>
+        <input asp-for="PcSpecs" placeholder="npr. RTX 3060, Ryzen 5, 16GB RAM">
+        <span asp-validation-for="PcSpecs"></span>
+
+        <label class="checkbox-label">
+            <input asp-for="ReceivedForFree"> Igru sam dobio besplatno
+        </label>
+
+        <label asp-for="Text">Tekst recenzije</label>
+        <textarea asp-for="Text" rows="5" placeholder="Napišite svoje dojmove o igri..."></textarea>
+        <span asp-validation-for="Text"></span>
+
+        <button type="submit">Objavi recenziju</button>
+    </form>
+
+    <p><a asp-page="/Index">Natrag na početnu</a></p>
+</div>
