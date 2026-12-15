@@ -26,6 +26,10 @@ builder.Services.AddScoped<IRegistrationRule, UniqueEmailRule>();
 builder.Services.AddScoped<IRegistrationService, RegistrationService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 
+// Reputation
+builder.Services.AddScoped<IReputationStrategy, WeightedReputationStrategy>();
+builder.Services.AddScoped<ReputationCalculator>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline
