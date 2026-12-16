@@ -12,6 +12,15 @@ Potrebno:
 3. Pritisnuti F5 tj. Start
 4. Prihvatiti (i instalirati) localhost certifikat
 
+### Hot Reload
+
+Za izmjene koje podržavaju Hot Reload pokrenite aplikaciju iz terminala u mapi projekta:
+
+```powershell
+dotnet watch run --launch-profile HotReload
+```
+
+Profil `HotReload` pokreće ASP.NET Core browser refresh za Razor stranice i CSS, a `dotnet watch` prati C# izmjene. U Visual Studiu možete koristiti **Debug > Hot Reload** za podržane izmjene. Promjene strukture koje Edit and Continue ne može primijeniti (npr. promjena potpisa konstruktora ili brisanje/izmjena tipa) zahtijevaju zaustavljanje i ponovno pokretanje aplikacije.
 
 ## Struktura projekta
 ```

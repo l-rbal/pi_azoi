@@ -1,0 +1,53 @@
+@page
+@model AplikacijaZaOcjenjivanjeIGara.Pages.RecommendationsByFriendsModel
+@{
+	ViewData["Title"] = "Preporuke od prijatelja";
+}
+
+<div class="review-container">
+	<h1>Gamerate</h1>
+	<h2>Preporuke od prijatelja</h2>
+
+	<p>Unesite ime recenzenta i prikažite igre koje je recenzirao. Prijateljstva se trenutno ne provjeravaju.</p>
+
+	<form method="get">
+		<label asp-for="FriendName">Ime prijatelja / recenzenta</label>
+		<input asp-for="FriendName" placeholder="Unesite ime recenzenta">
+		<span asp-validation-for="FriendName"></span>
+
+		<label asp-for="MinimumScore">Minimalna prosječna ocjena (1 - 10)</label>
+		<input asp-for="MinimumScore" type="number" min="1" max="10">
+		<span asp-validation-for="MinimumScore"></span>
+
+		<label asp-for="MaximumScore">Maksimalna prosječna ocjena (1 - 10)</label>
+		<input asp-for="MaximumScore" type="number" min="1" max="10">
+		<span asp-validation-for="MaximumScore"></span>
+
+		<label asp-for="MinimumReviewCount">Minimalan broj recenzija po igri</label>
+		<input asp-for="MinimumReviewCount" type="number" min="1" max="1000">
+		<span asp-validation-for="MinimumReviewCount"></span>
+
+		<button type="submit">Prikaži preporuke</button>
+	</form>
+
+	@if (!ModelState.IsValid)
+	{
+		<div asp-validation-summary="All" class="error-list"></div>
+	}
+	else if (!string.IsNullOrWhiteSpace(Model.FriendName) && Model.Recommendations.Count == 0)
+	{
+		<p class="empty-message">Nema recenzija za „@Model.FriendName”.</p>
+	}
+	else if (Model.Recommendations.Count > 0)
+	{
+		<h3>Preporuke recenzenta</h3>
+		<ol>
+			@foreach (var recommendation in Model.Recommendations)
+			{
+				<li><strong>@recommendation.GameName</strong> — @recommendation.AverageScore.ToString("0.0") / 10 (broj recenzija: @recommendation.ReviewCount)</li>
+			}
+		</ol>
+	}
+
+	<p><a asp-page="/Recommendations">Natrag na odabir preporuka</a></p>
+</div>

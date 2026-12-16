@@ -1,0 +1,124 @@
+@page
+@model AplikacijaZaOcjenjivanjeIGara.Pages.RecommendationsByTasteModel
+@{
+	ViewData["Title"] = "Preporuke prema ukusu";
+}
+
+<div class="review-container">
+	<h1>Gamerate</h1>
+	<h2>Preporuke prema mom ukusu</h2>
+
+	<p>Dodajte jednu ili više omiljenih recenziranih igara. Preporuke se temelje na prosječnom profilu njihovih ocjena grafike, igrivosti, zvuka i priče.</p>
+
+	<form method="get" id="taste-recommendation-form">
+		<div id="favorite-games-list">
+			@if (Model.FavoriteGames.Count == 0)
+			{
+				<label for="favorite-game-0">Omiljena igra</label>
+				<div class="favorite-game-row"><input id="favorite-game-0" name="FavoriteGames" maxlength="100" placeholder="Unesite naziv recenzirane igre"><button type="button" class="remove-favorite-game" hidden>Ukloni</button></div>
+			}
+			else
+			{
+				@for (var index = 0; index < Model.FavoriteGames.Count; index++)
+				{
+					<label for="favorite-game-@index">Omiljena igra @(index + 1)</label>
+					<div class="favorite-game-row"><input id="favorite-game-@index" name="FavoriteGames" value="@Model.FavoriteGames[index]" maxlength="100" placeholder="Unesite naziv recenzirane igre"><button type="button" class="remove-favorite-game" @(Model.FavoriteGames.Count == 1 ? "hidden" : null)>Ukloni</button></div>
+				}
+			}
+		</div>
+		<button type="button" id="add-favorite-game">Dodaj još jednu igru</button>
+
+		<label asp-for="MinimumScore">Minimalna prosječna ocjena (1 - 10)</label>
+		<input asp-for="MinimumScore" type="number" min="1" max="10">
+		<span asp-validation-for="MinimumScore"></span>
+
+		<label asp-for="MaximumScore">Maksimalna prosječna ocjena (1 - 10)</label>
+		<input asp-for="MaximumScore" type="number" min="1" max="10">
+		<span asp-validation-for="MaximumScore"></span>
+
+		<label asp-for="MinimumReviewCount">Minimalan broj recenzija</label>
+		<input asp-for="MinimumReviewCount" type="number" min="1" max="1000">
+		<span asp-validation-for="MinimumReviewCount"></span>
+
+		<button type="submit">Prikaži preporuke</button>
+	</form>
+
+	@if (!ModelState.IsValid)
+	{
+		<div asp-validation-summary="All" class="error-list"></div>
+	}
+	else if (Model.Recommendations.Count == 0)
+	{
+		<p class="empty-message">Unesite naziv igre koja ima recenziju; preporuke sličnih igara prikazat će se ovdje.</p>
+	}
+	else
+	{
+		<h3>Igre sa sličnim ocjenama</h3>
+		<ol>
+			@foreach (var recommendation in Model.Recommendations)
+			{
+				<li><strong>@recommendation.GameName</strong> — sličnost @recommendation.RecommendationScore.ToString("0.0") / 10; prosjek @recommendation.AverageScore.ToString("0.0") / 10 (broj recenzija: @recommendation.ReviewCount)</li>
+			}
+		</ol>
+	}
+
+	<p><a asp-page="/Recommendations">Natrag na odabir preporuka</a></p>
+</div>
+
+@section Scripts {
+	<script>
+		(() => {
+			const list = document.getElementById('favorite-games-list');
+			const addButton = document.getElementById('add-favorite-game');
+			const maximumGames = 10;
+
+			function updateFavoriteRows() {
+				const rows = list.querySelectorAll('.favorite-game-row');
+				rows.forEach((row, index) => {
+					const input = row.querySelector('input');
+					const label = row.previousElementSibling;
+					input.id = `favorite-game-${index}`;
+					label.htmlFor = input.id;
+					label.textContent = `Omiljena igra ${index + 1}`;
+					row.querySelector('.remove-favorite-game').hidden = rows.length === 1;
+				});
+				addButton.disabled = rows.length >= maximumGames;
+			}
+
+			addButton.addEventListener('click', () => {
+				const rows = list.querySelectorAll('.favorite-game-row');
+				if (rows.length >= maximumGames) return;
+
+				const index = rows.length;
+				const label = document.createElement('label');
+				label.htmlFor = `favorite-game-${index}`;
+				label.textContent = `Omiljena igra ${index + 1}`;
+				const row = document.createElement('div');
+				row.className = 'favorite-game-row';
+				const input = document.createElement('input');
+				input.id = label.htmlFor;
+				input.name = 'FavoriteGames';
+				input.maxLength = 100;
+				input.placeholder = 'Unesite naziv recenzirane igre';
+				const removeButton = document.createElement('button');
+				removeButton.type = 'button';
+				removeButton.className = 'remove-favorite-game';
+				removeButton.textContent = 'Ukloni';
+				row.append(input, removeButton);
+				list.append(label, row);
+				updateFavoriteRows();
+				input.focus();
+			});
+
+			list.addEventListener('click', event => {
+				if (!event.target.classList.contains('remove-favorite-game')) return;
+				const row = event.target.closest('.favorite-game-row');
+				row.previousElementSibling.remove();
+				row.remove();
+				updateFavoriteRows();
+			});
+
+			updateFavoriteRows();
+		})();
+	</script>
+}

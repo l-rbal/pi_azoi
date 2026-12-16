@@ -16,6 +16,33 @@ public class ReviewModel(
     [BindProperty, Required(ErrorMessage = "Unesite naziv igre"), StringLength(100)]
     public string GameName { get; set; } = "";
 
+    [BindProperty, Required(ErrorMessage = "Unesite ime recenzenta"), StringLength(100)]
+    public string ReviewerName { get; set; } = "";
+
+    [BindProperty, StringLength(100)]
+    public string? Publisher { get; set; }
+
+    [BindProperty, StringLength(100)]
+    public string? Developer { get; set; }
+
+    [BindProperty, StringLength(200)]
+    public string? Genres { get; set; }
+
+    [BindProperty, StringLength(100)]
+    public string? Platform { get; set; }
+
+    [BindProperty, StringLength(30)]
+    public string? Difficulty { get; set; }
+
+    [BindProperty, Range(typeof(decimal), "0", "1000", ErrorMessage = "Vrijeme mora biti između 0 i 1000 sati.")]
+    public decimal? MainStoryHours { get; set; }
+
+    [BindProperty, Range(typeof(decimal), "0", "1000", ErrorMessage = "Vrijeme mora biti između 0 i 1000 sati.")]
+    public decimal? CompletionistHours { get; set; }
+
+    [BindProperty, Range(1970, 2100, ErrorMessage = "Godina izdanja mora biti između 1970 i 2100.")]
+    public int? ReleaseYear { get; set; }
+
     [BindProperty, Required(ErrorMessage = "Unesite ocjenu grafike"), Range(1, 10, ErrorMessage = "Ocjena mora biti između 1 i 10")]
     public int? Graphics { get; set; }
 
@@ -52,8 +79,11 @@ public class ReviewModel(
         var review = new ReviewBuilder(GameName, Text)
             .WithSegmentScores(Graphics!.Value, Gameplay!.Value, Sound!.Value, Story!.Value)
             .WithSystemSpecs(PcSpecs)
+            .WithGameDetails(Publisher, Developer, Genres, Platform, Difficulty,
+                MainStoryHours, CompletionistHours, ReleaseYear)
             .AsFreeCopy(ReceivedForFree)
             .Build();
+        review.ReviewerName = ReviewerName.Trim();
 
         double overallScore = ratingStrategy.CalculateOverallScore(review);
 

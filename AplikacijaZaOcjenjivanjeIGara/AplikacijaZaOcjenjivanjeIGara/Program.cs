@@ -1,7 +1,9 @@
 using AplikacijaZaOcjenjivanjeIGara.Repositories;
 using AplikacijaZaOcjenjivanjeIGara.Repositories.Interfaces;
 using AplikacijaZaOcjenjivanjeIGara.Services;
+using AplikacijaZaOcjenjivanjeIGara.Services.External;
 using AplikacijaZaOcjenjivanjeIGara.Services.Interfaces;
+using AplikacijaZaOcjenjivanjeIGara.Services.RatingStrategy;
 using AplikacijaZaOcjenjivanjeIGara.Services.RegistrationRules;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,10 +27,20 @@ builder.Services.AddScoped<IRegistrationRule, UniqueEmailRule>();
 // Services
 builder.Services.AddScoped<IRegistrationService, RegistrationService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
+builder.Services.AddScoped<IRatingCalculationStrategy, WeightedSegmentRatingStrategy>();
+builder.Services.AddSingleton<ExternalTranslationClient>();
+builder.Services.AddScoped<ITranslationService, TranslationServiceAdapter>();
 
 // Reputation
 builder.Services.AddScoped<IReputationStrategy, WeightedReputationStrategy>();
 builder.Services.AddScoped<ReputationCalculator>();
+
+// Recommendations
+builder.Services.AddScoped<IRecommendationStrategy, FilterRecommendationStrategy>();
+builder.Services.AddScoped<IRecommendationStrategy, TasteRecommendationStrategy>();
+builder.Services.AddScoped<IRecommendationStrategy, FriendRecommendationStrategy>();
+builder.Services.AddScoped<IRecommendationStrategyFactory, RecommendationStrategyFactory>();
+builder.Services.AddScoped<IRecommendationService, RecommendationService>();
 
 var app = builder.Build();
 

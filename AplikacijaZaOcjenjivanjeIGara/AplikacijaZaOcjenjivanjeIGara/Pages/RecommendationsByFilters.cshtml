@@ -1,0 +1,89 @@
+@page
+@model AplikacijaZaOcjenjivanjeIGara.Pages.RecommendationsByFiltersModel
+@{
+	ViewData["Title"] = "Preporuke po filtrima";
+}
+
+<div class="review-container">
+	<h1>Gamerate</h1>
+	<h2>Preporuke po filtrima</h2>
+
+	<p>Filtrirajte recenzirane igre prema detaljima igre, trajanju i ocjenama.</p>
+
+	<form method="get">
+		<label asp-for="GameName">Naziv igre</label>
+		<input asp-for="GameName" placeholder="Pretražite recenzirane igre">
+
+		<label asp-for="Publisher">Izdavač</label>
+		<input asp-for="Publisher" placeholder="npr. Bandai Namco">
+
+		<label asp-for="Developer">Razvojni studio</label>
+		<input asp-for="Developer" placeholder="npr. FromSoftware">
+
+		<label asp-for="Genre">Žanr</label>
+		<input asp-for="Genre" placeholder="npr. RPG">
+
+		<label asp-for="Platform">Platforma</label>
+		<input asp-for="Platform" placeholder="npr. PC, PlayStation 5">
+
+		<label asp-for="Difficulty">Težina</label>
+		<select asp-for="Difficulty">
+			<option value="">Sve težine</option>
+			<option value="Easy">Lako</option>
+			<option value="Moderate">Umjereno</option>
+			<option value="Hard">Teško</option>
+			<option value="Very Hard">Vrlo teško</option>
+		</select>
+
+		<label asp-for="MaximumMainStoryHours">Najviše sati za glavnu priču</label>
+		<input asp-for="MaximumMainStoryHours" type="number" min="0" max="1000" step="0.5">
+		<span asp-validation-for="MaximumMainStoryHours"></span>
+
+		<label asp-for="MaximumCompletionistHours">Najviše sati za 100% dovršetak</label>
+		<input asp-for="MaximumCompletionistHours" type="number" min="0" max="1000" step="0.5">
+		<span asp-validation-for="MaximumCompletionistHours"></span>
+
+		<label asp-for="MinimumReleaseYear">Godina izdanja od</label>
+		<input asp-for="MinimumReleaseYear" type="number" min="1970" max="2100">
+		<span asp-validation-for="MinimumReleaseYear"></span>
+
+		<label asp-for="MaximumReleaseYear">Godina izdanja do</label>
+		<input asp-for="MaximumReleaseYear" type="number" min="1970" max="2100">
+		<span asp-validation-for="MaximumReleaseYear"></span>
+
+		<label asp-for="MinimumScore">Minimalna prosječna ocjena (1 - 10)</label>
+		<input asp-for="MinimumScore" type="number" min="1" max="10">
+		<span asp-validation-for="MinimumScore"></span>
+
+		<label asp-for="MaximumScore">Maksimalna prosječna ocjena (1 - 10)</label>
+		<input asp-for="MaximumScore" type="number" min="1" max="10">
+		<span asp-validation-for="MaximumScore"></span>
+
+		<label asp-for="MinimumReviewCount">Minimalan broj recenzija</label>
+		<input asp-for="MinimumReviewCount" type="number" min="1" max="1000">
+		<span asp-validation-for="MinimumReviewCount"></span>
+
+		<button type="submit">Prikaži preporuke</button>
+	</form>
+
+	@if (!ModelState.IsValid)
+	{
+		<div asp-validation-summary="All" class="error-list"></div>
+	}
+	else if (Model.Recommendations.Count == 0)
+	{
+		<p class="empty-message">Nema recenziranih igara koje odgovaraju odabranim kriterijima.</p>
+	}
+	else
+	{
+		<h3>Preporučene igre</h3>
+		<ol>
+			@foreach (var recommendation in Model.Recommendations)
+			{
+				<li><strong>@recommendation.GameName</strong> — @recommendation.AverageScore.ToString("0.0") / 10 (broj recenzija: @recommendation.ReviewCount)</li>
+			}
+		</ol>
+	}
+
+	<p><a asp-page="/Recommendations">Natrag na odabir preporuka</a></p>
+</div>

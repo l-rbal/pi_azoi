@@ -20,6 +20,43 @@
         <input asp-for="GameName" placeholder="Unesite naziv igre">
         <span asp-validation-for="GameName"></span>
 
+        <label asp-for="ReviewerName">Ime recenzenta</label>
+        <input asp-for="ReviewerName" placeholder="Unesite ime za povezivanje recenzija">
+        <span asp-validation-for="ReviewerName"></span>
+
+        <label asp-for="Publisher">Izdavač (opcionalno)</label>
+        <input asp-for="Publisher" placeholder="npr. Bandai Namco">
+
+        <label asp-for="Developer">Razvojni studio (opcionalno)</label>
+        <input asp-for="Developer" placeholder="npr. FromSoftware">
+
+        <label asp-for="Genres">Žanrovi (odvojeni zarezom)</label>
+        <input asp-for="Genres" placeholder="npr. RPG, akcija, avantura">
+
+        <label asp-for="Platform">Platforma</label>
+        <input asp-for="Platform" placeholder="npr. PC, PlayStation 5">
+
+        <label asp-for="Difficulty">Težina</label>
+        <select asp-for="Difficulty">
+            <option value="">Nije navedeno</option>
+            <option value="Easy">Lako</option>
+            <option value="Moderate">Umjereno</option>
+            <option value="Hard">Teško</option>
+            <option value="Very Hard">Vrlo teško</option>
+        </select>
+
+        <label asp-for="MainStoryHours">Trajanje glavne priče (sati)</label>
+        <input asp-for="MainStoryHours" type="number" min="0" max="1000" step="0.5">
+        <span asp-validation-for="MainStoryHours"></span>
+
+        <label asp-for="CompletionistHours">Trajanje za 100% (sati)</label>
+        <input asp-for="CompletionistHours" type="number" min="0" max="1000" step="0.5">
+        <span asp-validation-for="CompletionistHours"></span>
+
+        <label asp-for="ReleaseYear">Godina izdanja</label>
+        <input asp-for="ReleaseYear" type="number" min="1970" max="2100">
+        <span asp-validation-for="ReleaseYear"></span>
+
         <label asp-for="Graphics">Grafika (1 - 10)</label>
         <input asp-for="Graphics" type="number" min="1" max="10" placeholder="Ocjena 1-10">
         <span asp-validation-for="Graphics"></span>

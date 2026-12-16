@@ -1,0 +1,18 @@
+@page
+@model AplikacijaZaOcjenjivanjeIGara.Pages.RecommendationsModel
+@{
+	ViewData["Title"] = "Preporuke igara";
+}
+
+<div class="review-container">
+	<h1>Gamerate</h1>
+	<h2>Preporuke igara</h2>
+
+	<p>Odaberite način pronalaska preporuka:</p>
+
+	<a asp-page="/RecommendationsByTaste"><button type="button">Preporuke prema mom ukusu</button></a>
+	<a asp-page="/RecommendationsByFilters"><button type="button">Preporuke po filtrima</button></a>
+	<a asp-page="/RecommendationsByFriends"><button type="button">Preporuke od prijatelja</button></a>
+
+	<p><a asp-page="/Index">Natrag na početnu</a></p>
+</div>

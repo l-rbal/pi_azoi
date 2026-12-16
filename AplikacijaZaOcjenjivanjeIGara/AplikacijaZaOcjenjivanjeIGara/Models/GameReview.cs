@@ -4,7 +4,16 @@ public class GameReview
 {
     public Guid Id { get; init; } = Guid.NewGuid();
     public string GameName { get; set; } = "";
-    public int Graphics { get; set; }
+    public string? ReviewerName { get; set; }
+    public string? Publisher { get; set; }
+    public string? Developer { get; set; }
+    public string? Genres { get; set; }
+    public string? Platform { get; set; }
+    public string? Difficulty { get; set; }
+    public decimal? MainStoryHours { get; set; }
+    public decimal? CompletionistHours { get; set; }
+    public int? ReleaseYear { get; set; }
+    public int Graphics { get; set;}
     public int Gameplay { get; set; }
     public int Sound { get; set; }
     public int Story { get; set; }
