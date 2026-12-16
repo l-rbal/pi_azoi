@@ -3,10 +3,15 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using AplikacijaZaOcjenjivanjeIGara.Models;
 using AplikacijaZaOcjenjivanjeIGara.Repositories.Interfaces;
+using AplikacijaZaOcjenjivanjeIGara.Services;
+using AplikacijaZaOcjenjivanjeIGara.Services.Interfaces;
 
 namespace AplikacijaZaOcjenjivanjeIGara.Pages;
 
-public class ReviewModel(IReviewRepository reviews) : PageModel
+public class ReviewModel(
+    IReviewRepository reviews,
+    IRatingCalculationStrategy ratingStrategy,
+    ITranslationService translationService) : PageModel
 {
     [BindProperty, Required(ErrorMessage = "Unesite naziv igre"), StringLength(100)]
     public string GameName { get; set; } = "";
@@ -35,25 +40,49 @@ public class ReviewModel(IReviewRepository reviews) : PageModel
     [TempData]
     public string? SuccessMessage { get; set; }
 
+    public string? TranslatedPreview { get; private set; }
+    public string? TranslationError { get; private set; }
+
     public void OnGet() { }
 
     public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid) return Page();
 
-        await reviews.AddAsync(new GameReview
-        {
-            GameName = GameName.Trim(),
-            Graphics = Graphics!.Value,
-            Gameplay = Gameplay!.Value,
-            Sound = Sound!.Value,
-            Story = Story!.Value,
-            PcSpecs = PcSpecs?.Trim(),
-            ReceivedForFree = ReceivedForFree,
-            Text = Text.Trim()
-        });
+        var review = new ReviewBuilder(GameName, Text)
+            .WithSegmentScores(Graphics!.Value, Gameplay!.Value, Sound!.Value, Story!.Value)
+            .WithSystemSpecs(PcSpecs)
+            .AsFreeCopy(ReceivedForFree)
+            .Build();
 
-        SuccessMessage = $"Recenzija za \"{GameName.Trim()}\" je objavljena.";
+        double overallScore = ratingStrategy.CalculateOverallScore(review);
+
+        await reviews.AddAsync(review);
+
+        SuccessMessage = $"Recenzija za \"{review.GameName}\" je objavljena (ukupna ocjena: {overallScore:0.0}).";
         return RedirectToPage();
+    }
+
+    public async Task<IActionResult> OnPostTranslateAsync(string targetLang = "hr")
+    {
+        if (string.IsNullOrWhiteSpace(Text))
+        {
+            TranslationError = "Unesite tekst recenzije prije prevođenja.";
+            return Page();
+        }
+
+        var result = await translationService.TranslateAsync(Text, targetLang);
+        if (result.Success)
+        {
+            TranslatedPreview = result.TranslatedText;
+            TranslationError = null;
+        }
+        else
+        {
+            TranslatedPreview = null;
+            TranslationError = result.ErrorMessage ?? "Prijevod trenutno nije dostupan.";
+        }
+
+        return Page();
     }
 }
