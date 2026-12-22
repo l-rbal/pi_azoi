@@ -5,8 +5,10 @@ using AplikacijaZaOcjenjivanjeIGara.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.ViewEngines;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Moq;
+using System.Globalization;
 using Xunit;
 
 namespace AplikacijaZaOcjenjivanjeIGara.Tests.Unit;
@@ -53,7 +55,8 @@ public class ReviewPageModelUnitTests
         Assert.IsType<RedirectToPageResult>(result);
         repoMock.Verify(r => r.AddAsync(It.Is<GameReview>(g => g.GameName == "Portal 2")), Times.Once);
         strategyMock.Verify(s => s.CalculateOverallScore(It.IsAny<GameReview>()), Times.Once);
-        Assert.Contains("9.2", model.SuccessMessage);
+        var expectedScore = 9.2.ToString("0.0");
+        Assert.Contains(expectedScore, model.SuccessMessage);
     }
 
     [Fact]
